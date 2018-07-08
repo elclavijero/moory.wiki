@@ -23,7 +23,7 @@ to describe machines in Moory's terms.  Here's how we do that for figure_1:
 * The right circle - labelled '1' - is also called a **state**;
 * The label 'a' over the arrow is called a **stimulus**.
 
-There are special names we can use to identify to which end of an transition a state belongs. When the state is found at the head of an arrow we call it a **settlement** (and sometimes a **target**). When found at the source of the arrow, we call it a **source**.
+There are special names we can use to identify to which end of a transition a state belongs. When the state is found at the head of an arrow we call it a **settlement** (and sometimes a **target**). When found at the source of the arrow, we call it a **source**.
 
 
 ## Outputs
