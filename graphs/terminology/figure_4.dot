@@ -1,0 +1,8 @@
+digraph finite_state_machine {
+  rankdir=LR
+
+  node [shape = circle, label="source", fontsize=14] source;
+  node [shape = circle, label="settlement", fontsize=14] settlement;
+
+  source -> settlement [ label = "stimulus / output / effector_name" ];
+}

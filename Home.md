@@ -1,1 +1,1 @@
-Welcome to the moory wiki!
+Welcome to the Moory Wiki!
