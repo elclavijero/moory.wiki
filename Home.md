@@ -48,10 +48,11 @@ machine.putm('b')
 machine.putm('b')
 ```
 
-We can also ask it some questions:
+Ask it some questions:
 
 ```ruby
 machine.state            # => "1"
+machine.states           # => #<Set: {"0", "1", "2"}>
 machine.alphabet         # => #<Set: {"a", "b"}>
 machine.receptors        # => #<Set: {"a", "b"}>
 machine.understand?('a') # => true
@@ -60,11 +61,11 @@ machine.understand?('c') # => false
 
 # Extending the machine to produce output
 
-Would you like our machine to have some effect on the world as it moves between its states?  Perhaps you might be interested in extending our machine so that it simulates the one depicted below:
+Would you like our machine to have some effect on the world as it moves between its states?  Perhaps you might be interested in extending it so that it simulates the one depicted below:
 
 ![](images/home/abs_out.png)
 
-Let's modify it by adding an output - `"yes"` - to the transition that leaves state `"0"` via `"a"`.  Before we do so, let's take a peek the machine's graph:
+Let's modify the machine we've been working on by adding an output - `"yes"` - to the transition that leaves state `"0"` via `"a"`.  Before we do so, let's take a peek the machine's graph:
 
 ```ruby
 machine.graph
@@ -195,3 +196,69 @@ The graph would then be:
 
 Now put the machine in any state you like, feed it any strings you wish, and see what happens.  I'm going to drink some beer.  When I come back, I'll show you how to use explicit effectors.
 
+
+# Configuring explicit effectors
+
+If you've come this far, you should have a machine that calls a fallback effector: either $stdout.write, a StringIO object, or something else if you were feeling adventurous.  To continue, please ensure that your machine is configured as follows:
+
+```ruby
+machine.load """
+0 : a / yes : 1
+0 : b / no  : 2
+1 : a / no  : 2
+1 : b / yes : 1
+2 : a / no  : 2
+2 : b / no  : 2
+"""
+machine.fallback_effector = $stdout.method(:write)
+machine.state = '0'
+```
+
+We're going to create a `proc` and designate it as an explicit effector for one of our transitions. Which one though?  I suggest that we pick on the same transition we used in the previous section.  We redefine the transition:
+
+```ruby
+machine.load """
+0 : a / yes / a_proc : 1
+"""
+```
+
+At this point, the machine will know that it should use the effector named `'a_proc'` to handle this transition's output.  That fact can be seen in the graph:
+
+```ruby
+{
+  "0"=>{
+    "a"=>{:state=>"1", :output=>"yes", :effector=>"a_proc"}
+  }, 
+  ...
+}
+```
+
+We need to associate an actual callable object with that name.  That's done by populating the `effectors` map:
+
+```ruby
+machine.effectors = {
+  'a_proc' => proc { |x| puts "I am a proc! My argument is: #{x}" }
+}
+```
+
+That's all we need.  Test that transition!
+
+```ruby
+machine.state = '0'
+machine.putm('a')
+# I am a proc! My argument is: yes
+# => "1"
+```
+
+Hopefully that should prove that the explicit effector involvement in handling the output for this particular transition.  If we guide our machine across a different arrow that has output, we should see that the fallback is invoked:
+
+```ruby
+machine.putm('b')
+# yes=> "1"
+```
+
+Indeed, that is the case.
+
+## Before you go
+
+By now you should have a good idea of how to use a Moory Interpreter, and I hope you find it straightforward to do so.  Please come back soon, and explore the project's [examples directory](https://github.com/elclavijero/moory/tree/master/examples): I'll be posting more code there soon.
