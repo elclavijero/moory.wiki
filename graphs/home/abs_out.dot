@@ -1,0 +1,13 @@
+digraph finite_state_machine {
+  rankdir=LR
+
+  node [shape = circle, label="0", fontsize=14] 0;
+  node [shape = circle, label="1", fontsize=14] 1;
+  node [shape = circle, label="2", fontsize=14] 2;
+
+  0 -> 1 [ label = "a / yes"   ];
+  0 -> 2 [ label = "b / no"   ];
+  1 -> 2 [ label = "a / no"   ];
+  1 -> 1 [ label = "b / yes"   ];
+  2 -> 2 [ label = "a,b / no" ];
+}
