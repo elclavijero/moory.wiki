@@ -251,7 +251,7 @@ machine.putm('a')
 # => "1"
 ```
 
-Hopefully that should prove the explicit effector's involvement in handling the output for this particular transition.  If we guide our machine across a different arrow that has also output, we should see that the fallback is invoked:
+Hopefully that should prove the explicit effector's involvement in handling the output for this particular transition.  If we guide our machine across a different arrow that also has output, we should see that the fallback is invoked:
 
 ```ruby
 machine.putm('b')
