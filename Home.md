@@ -4,7 +4,7 @@ You can use Moory to create finite machines of various kinds, using a simple pla
 
 ## A basic example
 
-For example, suppose we have a machine that behaves like the one represented by this graph:
+For example, suppose we have designed a machine that behaves like the one represented by this graph:
 
 ![](images/home/abs.png)
 
@@ -61,11 +61,11 @@ machine.understand?('c') # => false
 
 # Extending the machine to produce output
 
-Would you like our machine to have some effect on the world as it moves between its states?  Perhaps you might be interested in extending it so that it simulates the one depicted below:
+Wouldn't it be nice if our machine could have some effect on the world as it moves between its states?  Perhaps we might want it to simulate the one depicted below:
 
 ![](images/home/abs_out.png)
 
-Let's modify the machine we've been working on by adding an output - `"yes"` - to the transition that leaves state `"0"` via `"a"`.  Before we do so, let's take a peek the machine's graph:
+Let's modify the machine by adding an output to one of its transitions.  We'll configure it to output `"yes"` upon the transition leaving state `"0"` via `"a"`.  Before we do, let's take a peek the machine's graph, which is where the machine stores its transitions:
 
 ```ruby
 machine.graph
@@ -91,7 +91,7 @@ Yuk! Let's tidy that up a bit:
 }
 ```
 
-And that's the transition graph! (Hopefully you can see how it corresponds with the first diagram we looked at.)  Let's narrow it down to the transition we're about to modify:
+And that's the transition graph! Hopefully you can see how it corresponds with the first diagram we looked at.  Let's focus on the behaviour we're about to modify:
 
 ```ruby
 machine.graph['0']['a']
@@ -105,7 +105,8 @@ Now if we do this:
 ```ruby
 machine.load "0 : a / yes : 1"
 ```
-and then inspect the same transition, we get something slightly different:
+
+and inspect the graph again, we get something slightly different:
 
 ```ruby
 machine.graph['0']['a']
@@ -121,13 +122,13 @@ machine.putm('a')
 # => "1"
 ```
 
-Did you expect `"yes"` to be written to `$stdout`?  It wasn't.  Instead of producing an output (whatever that means), the response to the given stimulus was to return the name of the settlement i.e. `"1"`.  What happened was that the machine found there to be output, but it did nothing with it because we haven't yet assigned an effector.
+Did you expect `"yes"` to be written to `$stdout`?  It wasn't.  What happened was that the machine found there to be output, but it did nothing with it because we haven't yet assigned an effector.
 
 > > Effectors are the objects we use to handle transition output.  Any object that responds to `:call` can serve as an effector.
 
 It is possible to assign effectors on a per-transition basis (and we'll call those *explicit effectors*), but let's save that for later.  Instead, we will assign something that is readily available to the fallback effector:
 
-> > The *fallback effector* is an effector that the instances of Interpreter will invoke for _**every**_ transition lacking an explicit effector.  On calling the fallback effector, the interpreter will pass the transition's output (in this case `'yes'`) as an argument.  If there is no output, the fallback gets no arguments.  It is for this reason that to be capable of acting as a fallback effector, an object must be both callable and variadic.
+> > The *fallback effector* is an effector that the instances of Interpreter will invoke for _**every**_ transition that lacks an explicit effector.  On calling the fallback effector, the interpreter will pass the transition's output (in this case `'yes'`) as an argument.  If there is no output, the fallback gets no arguments.  It is for this reason that, in order to be capable of acting as a fallback effector, an object must be both callable and variadic.
 
 ```ruby
 machine.fallback_effector = $stdout.method(:write)
@@ -163,7 +164,7 @@ So what happened this time?  Look at this:
 
 Isn't that nice.  (Yawn...)
 
-Here is what you should do to the machine if you want the all the output characteristics shown in the picture:
+Here is what you should do to the machine if you want all the output characteristics shown in the picture:
 
 ```ruby
 machine.load """
@@ -176,7 +177,7 @@ machine.load """
 """
 ```
 
-The graph would then be:
+The graph should then be:
 ```ruby
 {
   "0"=>{
@@ -199,7 +200,7 @@ Now put the machine in any state you like, feed it any strings you wish, and see
 
 # Configuring explicit effectors
 
-If you've come this far, you should have a machine that calls a fallback effector: either $stdout.write, a StringIO object, or something else if you were feeling adventurous.  To continue, please ensure that your machine is configured as follows:
+If you've come this far, you should have a machine that calls a fallback effector: either `$stdout.write`, a `StringIO` object, or something else if you were feeling adventurous.  To continue, please ensure that your machine is configured as follows:
 
 ```ruby
 machine.load """
@@ -222,7 +223,7 @@ machine.load """
 """
 ```
 
-At this point, the machine will know that it should use the effector named `'a_proc'` to handle this transition's output.  That fact can be seen in the graph:
+At this point, the machine will know that it should use the effector named `'a_proc'` to handle this transition's output.  Look at its graph:
 
 ```ruby
 {
@@ -250,7 +251,7 @@ machine.putm('a')
 # => "1"
 ```
 
-Hopefully that should prove that the explicit effector involvement in handling the output for this particular transition.  If we guide our machine across a different arrow that has output, we should see that the fallback is invoked:
+Hopefully that should prove the explicit effector's involvement in handling the output for this particular transition.  If we guide our machine across a different arrow that has also output, we should see that the fallback is invoked:
 
 ```ruby
 machine.putm('b')
