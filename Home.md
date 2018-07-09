@@ -122,13 +122,13 @@ machine.putm('a')
 # => "1"
 ```
 
-Did you expect `"yes"` to be written to `$stdout`?  It wasn't.  What happened was that the machine found there to be output, but it did nothing with it because we haven't yet assigned an effector.
+Did you expect `"yes"` to be written to `$stdout`?  It wasn't.  What happened was that the machine found output, but did nothing with it because we haven't yet assigned an effector.
 
 > > Effectors are the objects we use to handle transition output.  Any object that responds to `:call` can serve as an effector.
 
-It is possible to assign effectors on a per-transition basis (and we'll call those *explicit effectors*), but let's save that for later.  Instead, we will assign something that is readily available to the fallback effector:
+It is possible to assign effectors on a per-transition basis (and we'll call those *explicit effectors*), but let's save that for later.  Instead, we will assign something that is readily available to the *fallback effector*:
 
-> > The *fallback effector* is an effector that the instances of Interpreter will invoke for _**every**_ transition that lacks an explicit effector.  On calling the fallback effector, the interpreter will pass the transition's output (in this case `'yes'`) as an argument.  If there is no output, the fallback gets no arguments.  It is for this reason that, in order to be capable of acting as a fallback effector, an object must be both callable and variadic.
+> > The **fallback effector** is an effector that instances of Interpreter invoke for _**every**_ transition that lacks an explicit effector.  On calling the fallback effector, the interpreter will pass the transition's output (in this case `'yes'`) as an argument.  If there is no output, the fallback gets no arguments.  For that reason, an object must be both callable and variadic, if it is to be used as a fallback effector.
 
 ```ruby
 machine.fallback_effector = $stdout.method(:write)
