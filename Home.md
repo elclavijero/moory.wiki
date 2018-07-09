@@ -43,6 +43,7 @@ machine.state = '0'
 ... and send it some messages:
 
 ```ruby
+# putm means: "PUT Message"
 machine.putm('a')
 machine.putm('b')
 machine.putm('b')
@@ -259,6 +260,50 @@ machine.putm('b')
 ```
 
 Indeed, that is the case.
+
+# What about bad input?
+
+If you are still awake after having read this far, then you're made of sterner stuff!  But I should warn you that you should be careful of operating machinery when tired or drowsy.  It can be dangerous.  Thankfully, Moory will not always punish you if your head falls on the keyboard.  Look at this:
+
+```ruby
+machine.state = '0'
+machine.putm('aslkdalskjd')
+# => nil
+```
+
+If you've been strictly following this example, then I'm pretty sure that your machine won't have a transition labelled `'aslkdalskjd'`.  If I'm correct, then you too will find that your machine hasn't budged:
+
+```ruby
+machine.state
+# => "0"
+```
+
+Perhaps that is too permissive.  Try this:
+```ruby
+machine.default_proc = Moory::Interpreter::WARN
+
+machine.putm('aslkdalskjd')
+#Did not understand: aslkdalskjd
+#=> nil
+```
+
+For something harsher still:
+```ruby
+machine.default_proc = proc { |msg|  raise "Head meets keyboard error.  Message was: #{msg}" }
+
+machine.putm('aslkdalskjd')
+# Traceback (most recent call last):
+# ...
+# RuntimeError (Head meets keyboard error.  Message was aslkdalskjd)
+```
+
+When you've learned your lesson, perhaps you can ask the machine to relax again:
+```ruby
+machine.default_proc = Moory::Interpreter::SKIP
+```
+
+Just know that you can change the behaviour anytime you like.
+
 
 ## Before you go
 
