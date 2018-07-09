@@ -4,7 +4,7 @@ You can use Moory to create finite machines of various kinds, using a simple pla
 
 ## A basic example
 
-For example, suppose we have designed a machine that behaves like the one represented by this graph:
+Suppose we have designed a machine that behaves like the one represented by this graph:
 
 ![](images/home/abs.png)
 
