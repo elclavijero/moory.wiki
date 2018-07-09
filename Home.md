@@ -4,11 +4,11 @@ You can use Moory to create finite machines of various kinds, using a simple pla
 
 ## A basic example
 
-Suppose we have designed a machine that behaves like the one represented by this graph:
+Suppose you want a machine that behaves like the one represented by this graph:
 
 ![](images/home/abs.png)
 
-We can simulate the same in Moory.  Open up `irb` and describe the graph:
+Well, you can have one soon, thanks to Moory.  Open up `irb` and describe the graph:
 
 ```ruby
 graph = """
