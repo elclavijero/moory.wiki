@@ -263,7 +263,7 @@ Indeed, that is the case.
 
 # What about bad input?
 
-If you are still awake after having read this far, then you're made of sterner stuff!  But I should warn you that you should be careful of operating machinery when tired or drowsy.  It can be dangerous.  Thankfully, Moory will not always punish you if your head falls on the keyboard.  Look at this:
+If you are still awake after having read this far, then you're made of sterner stuff!  But I should warn you that you should take care operating machinery when tired or drowsy.  It can be dangerous.  Thankfully, Moory will not always punish you if your head falls on the keyboard.  Look at this:
 
 ```ruby
 machine.state = '0'
