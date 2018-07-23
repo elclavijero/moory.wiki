@@ -1,8 +1,0 @@
-digraph finite_state_machine {
-  rankdir=LR
-
-  node [shape = circle, label="0", fontsize=14] 0;
-  node [shape = circle, label="1", fontsize=14] 1;
-
-  0 -> 1 [ label = "a / x" ];
-}
